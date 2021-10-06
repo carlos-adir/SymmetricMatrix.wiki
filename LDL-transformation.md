@@ -40,3 +40,12 @@ def M2Ld(M):
         d[i] = M[i, i] - np.sum(d[:i] * L[i, :i]**2)
     return L, d
 ```
+
+The cost of this algorithm is
+
+<p align="center">
+<img src="https://latex.codecogs.com/gif.image?\dpi{120}&space;\bg_white&space;\begin{align*}C(n)&space;&&space;=&space;\left(2m&plus;a\right)&space;\dfrac{n^3}{6}&space;&plus;&space;\left(d&plus;s-2a-2m\right)&space;\dfrac{n^2}{2}&space;&plus;&space;\left(5a-9d&plus;4m-3s\right)\dfrac{n}{6}&space;&plus;&space;\left(d\right)&space;\\C(n)&space;&&space;=&space;\dfrac{n^3&space;-2n^2-n&plus;2}{2}=\dfrac{(n^2-1)(n-2)}{2}&space;\&space;\&space;\&space;\&space;\&space;\&space;\&space;\&space;\&space;\&space;\&space;\text{if}&space;\&space;a=b=c=d\end{align*}&space;" title="\bg_white \begin{align*}C(n) & = \left(2m+a\right) \dfrac{n^3}{6} + \left(d+s-2a-2m\right) \dfrac{n^2}{2} + \left(5a-9d+4m-3s\right)\dfrac{n}{6} + \left(d\right) \\C(n) & = \dfrac{n^3 -2n^2-n+2}{2}=\dfrac{(n^2-1)(n-2)}{2} \ \ \ \ \ \ \ \ \ \ \ \text{if} \ a=b=c=d\end{align*} " />
+</p>
+
+Where ```a``` is the cost of making one adition, ```s``` subtraction, ```m``` multiplication and ```d``` a division.
+If we consider the weights are all the same, so, this method has complexity ```O(n^3/2)```
